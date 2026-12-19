@@ -1,0 +1,33 @@
+# Java / Maven build output
+/backend-spring/target/
+*.class
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+
+# Local MySQL data - never commit database files
+/database/mysql-data/
+*.pid
+*.err

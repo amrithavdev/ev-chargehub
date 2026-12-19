@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: ev-chargehub-backend
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate   # never create / create-drop / update
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC    # consistent timezone for all date/time handling, per PDF page 5
+
+  # Hibernate dialect is intentionally NOT set explicitly here. Hibernate
+  # auto-detects the correct dialect (MySQLDialect) from the JDBC URL and
+  # connection metadata at startup — setting it manually would be a
+  # redundant, unnecessary override, not a requirement.
+
+  jackson:
+    time-zone: UTC
+
+server:
+  port: 8080
